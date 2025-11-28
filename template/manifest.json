@@ -6,9 +6,9 @@
   "description": "{{PROJECT_DESCRIPTION}}",
   "author": "{{AUTHOR}}",
   "icons": {
-    "16": "public/icon.png",
-    "48": "public/icon.png",
-    "128": "public/icon.png"
+    "16": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
   },
   "permissions": [
     "contextMenus",
@@ -28,7 +28,7 @@
   ],
   "chromium:action": {
     "default_icon": {
-      "48": "public/icon.png"
+      "48": "icon.svg"
     },
     "default_title": "打开侧边栏"
   },

@@ -61,8 +61,9 @@ my-extension/
 │   └── options.jsx
 ├── css/                   # 样式文件
 │   └── main.css            # 主样式文件
-└── public/                # 静态资源
-    └── icon.svg            # 扩展图标
+├── public/                # 模板静态资源
+│   └── icon.svg            # 模板图标源文件
+└── icon.svg                # 扩展图标（构建后生成在根目录）
 ```
 
 ## 🎯 开发指南

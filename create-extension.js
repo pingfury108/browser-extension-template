@@ -48,7 +48,8 @@ async function createExtension() {
     'options/options.jsx',
     'tailwind.config.js',
     'postcss.config.js',
-    'css/main.css'
+    'css/main.css',
+    'extension.js.config.js'
   ];
 
   for (const file of files) {
@@ -58,9 +59,20 @@ async function createExtension() {
     try {
       let content = await fs.readFile(srcPath, 'utf8');
 
-      // 替换模板变量
+      // 替换模板变量 - 使用全局替换避免JSX语法问题
       for (const [placeholder, value] of Object.entries(replacements)) {
-        content = content.replace(new RegExp(placeholder.replace(/[{}]/g, '\\$&'), 'g'), value);
+        const regex = new RegExp(placeholder.replace(/[{}]/g, '\\$&'), 'g');
+        content = content.replace(regex, value);
+      }
+
+      // 特殊处理JSX文件中的花括号
+      if (file.endsWith('.jsx')) {
+        // 确保JSX中的花括号不被错误替换
+        // 只替换双花括号包围的变量
+        const jsxRegex = /{{([^}]+)}}/g;
+        content = content.replace(jsxRegex, (match, varName) => {
+          return replacements[`{{${varName}}}`] || match;
+        });
       }
 
       await fs.writeFile(dstPath, content);
@@ -69,19 +81,23 @@ async function createExtension() {
     }
   }
 
-  // 复制图标文件
+  // 复制图标文件到根目录（构建后Extension.js会将public文件复制到根目录）
   const iconSrc = path.join(templateDir, 'public/icon.svg');
-  const iconDst = path.join(projectPath, 'public/icon.svg');
+  const iconDstRoot = path.join(projectPath, 'icon.svg');
+  const iconDstPublic = path.join(projectPath, 'public/icon.svg');
+
   try {
     const iconContent = await fs.readFile(iconSrc, 'utf8');
-    await fs.writeFile(iconDst, iconContent);
+    await fs.writeFile(iconDstRoot, iconContent);
+    await fs.writeFile(iconDstPublic, iconContent);
   } catch (error) {
     console.warn('⚠️ 图标文件复制失败，使用默认图标');
     const iconSvg = `<svg width="128" height="128" xmlns="http://www.w3.org/2000/svg">
     <rect width="128" height="128" fill="#3b82f6"/>
     <text x="64" y="70" font-family="Arial" font-size="48" fill="white" text-anchor="middle" font-weight="bold">${projectName.substring(0, 3).toUpperCase()}</text>
   </svg>`;
-    await fs.writeFile(iconDst, iconSvg);
+    await fs.writeFile(iconDstRoot, iconSvg);
+    await fs.writeFile(iconDstPublic, iconSvg);
   }
 
   // 创建 README
