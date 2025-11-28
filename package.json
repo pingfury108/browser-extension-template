@@ -1,0 +1,46 @@
+{
+  "name": "browser-extension-template",
+  "version": "1.0.0",
+  "description": "A modern browser extension template with React, Tailwind CSS",
+  "type": "module",
+  "bin": {
+    "create-extension": "./create-extension.js"
+  },
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "firefox-extension",
+    "template",
+    "react",
+    "tailwindcss"
+  ],
+  "scripts": {
+    "test": "node .github/workflows/template.yml",
+    "validate": "node -c template/manifest.json && node -c template/package.json"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "daisyui": "^4.12.24",
+    "extension": "2.0.0-beta.8",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/browser-extension-template.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/browser-extension-template/issues"
+  },
+  "homepage": "https://github.com/yourusername/browser-extension-template#readme",
+  "author": "{{AUTHOR}}",
+  "license": "MIT"
+}

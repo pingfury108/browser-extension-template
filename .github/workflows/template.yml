@@ -1,0 +1,89 @@
+name: Template Repository Test
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test-template:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Test template structure
+        run: |
+          echo "Testing template structure..."
+          if [ -f "template/manifest.json" ]; then
+            echo "✅ manifest.json exists"
+          else
+            echo "❌ manifest.json missing"
+            exit 1
+          fi
+
+          if [ -f "template/package.json" ]; then
+            echo "✅ package.json exists"
+          else
+            echo "❌ package.json missing"
+            exit 1
+          fi
+
+      - name: Validate template variables
+        run: |
+          echo "Validating template placeholders..."
+          if grep -q "{{PROJECT_NAME}}" template/manifest.json; then
+            echo "✅ PROJECT_NAME placeholder found"
+          else
+            echo "❌ PROJECT_NAME placeholder missing"
+            exit 1
+          fi
+
+          if grep -q "{{PROJECT_DESCRIPTION}}" template/manifest.json; then
+            echo "✅ PROJECT_DESCRIPTION placeholder found"
+          else
+            echo "❌ PROJECT_DESCRIPTION placeholder missing"
+            exit 1
+          fi
+
+          if grep -q "{{AUTHOR}}" template/manifest.json; then
+            echo "✅ AUTHOR placeholder found"
+          else
+            echo "❌ AUTHOR placeholder missing"
+            exit 1
+          fi
+
+      - name: Test creation script
+        run: |
+          echo "Testing creation script..."
+          if [ -f "create-extension.js" ]; then
+            echo "✅ create-extension.js exists"
+          else
+            echo "❌ create-extension.js missing"
+            exit 1
+          fi
+
+      - name: Validate CSS files
+        run: |
+          echo "Validating CSS files..."
+          if [ -f "template/css/main.css" ]; then
+            echo "✅ CSS file exists"
+          else
+            echo "❌ CSS file missing"
+            exit 1
+          fi
+
+      - name: Validate React components
+        run: |
+          echo "Validating React components..."
+          if [ -f "template/sidebar/sidebar.jsx" ]; then
+            echo "✅ Main sidebar component exists"
+          else
+            echo "❌ Main sidebar component missing"
+            exit 1
+          fi
+
+          if [ -f "template/options/options.jsx" ]; then
+            echo "✅ Options component exists"
+          else
+            echo "❌ Options component missing"
+            exit 1
+          fi
